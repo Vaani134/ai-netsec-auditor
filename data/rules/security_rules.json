@@ -1,0 +1,75 @@
+{
+  "insecure_ports": [
+    {
+      "rule_id": "RULE-001",
+      "port": 23,
+      "protocol": "tcp",
+      "name": "Exposed Telnet Service",
+      "severity": "Critical",
+      "score": 95,
+      "remediation": "Disable Telnet immediately and migrate remote administration to SSH (port 22)."
+    },
+    {
+      "rule_id": "RULE-002",
+      "port": 21,
+      "protocol": "tcp",
+      "name": "Unencrypted FTP Service",
+      "severity": "High",
+      "score": 80,
+      "remediation": "Replace plain FTP with SFTP or FTPS to protect credentials in transit."
+    },
+    {
+      "rule_id": "RULE-003",
+      "port": 445,
+      "protocol": "tcp",
+      "name": "Exposed SMB Service",
+      "severity": "High",
+      "score": 75,
+      "remediation": "Restrict SMB access to internal trusted subnets via firewall and disable SMBv1."
+    },
+    {
+      "rule_id": "RULE-004",
+      "port": 3389,
+      "protocol": "tcp",
+      "name": "Exposed RDP Service",
+      "severity": "High",
+      "score": 75,
+      "remediation": "Place RDP behind a VPN, enforce Network Level Authentication (NLA), and enable MFA."
+    },
+    {
+      "rule_id": "RULE-005",
+      "port": 80,
+      "protocol": "tcp",
+      "name": "Unencrypted HTTP Service",
+      "severity": "Medium",
+      "score": 45,
+      "remediation": "Redirect all HTTP traffic to HTTPS (port 443) with TLS 1.2+."
+    }
+  ],
+  "outdated_banners": [
+    {
+      "rule_id": "RULE-101",
+      "pattern": "openssh 7.",
+      "name": "Outdated OpenSSH 7.x Banner",
+      "severity": "Medium",
+      "score": 55,
+      "remediation": "Upgrade OpenSSH to the latest supported 9.x release."
+    },
+    {
+      "rule_id": "RULE-102",
+      "pattern": "apache httpd 2.2",
+      "name": "End-of-Life Apache 2.2 Server",
+      "severity": "High",
+      "score": 85,
+      "remediation": "Upgrade Apache HTTP Server to a maintained 2.4.x release."
+    },
+    {
+      "rule_id": "RULE-103",
+      "pattern": "vsftpd 2.3.4",
+      "name": "Known Vulnerable vsftpd 2.3.4",
+      "severity": "Critical",
+      "score": 100,
+      "remediation": "Immediately upgrade vsftpd; version 2.3.4 is associated with a critical backdoor."
+    }
+  ]
+}
